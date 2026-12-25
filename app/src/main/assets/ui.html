@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#eef2f7;padding-bottom:84px;color:#1c2b3a}
+body.dark{background:#101820;color:#e8eef3}body.dark .card{background:#1b2836;color:#e8eef3}
+header{background:linear-gradient(120deg,#04263f,#075e9e 60%,#0a86c9);color:#fff;padding:20px;display:flex;gap:13px;align-items:center;border-radius:0 0 24px 24px}
+header img{width:54px;height:54px;border-radius:14px}header h1{margin:0;font-size:21px}header p{margin:3px 0 0;font-size:12px;opacity:.9}
+.card{background:#fff;border-radius:18px;padding:17px;margin:13px;box-shadow:0 5px 16px #04263f14}
+.card h2{margin:0 0 11px;font-size:17px;color:#075e9e}.big{font-size:32px;color:#075e9e;font-weight:bold}
+.bar{height:10px;background:#dde6ec;border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#12994a,#2ee66b)}
+button{width:100%;border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(120deg,#12994a,#1db954);margin:6px 0}
+.blue{background:linear-gradient(120deg,#075e9e,#0a86c9)}.darkb{background:#43586b}.orange{background:linear-gradient(120deg,#ef7d00,#f59e0b)}.red{background:linear-gradient(120deg,#c62828,#e53935)}
+textarea,input,select{width:100%;border:2px solid #e2eaf1;background:#f7fafc;border-radius:12px;padding:13px;font-size:16px;margin:6px 0}
+textarea{height:96px}.muted{color:#72808e}.green{color:#12994a;font-weight:bold}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -3px 14px #0002;z-index:50}
+nav div{flex:1;text-align:center;padding:9px 0 11px;font-size:11px;color:#888}nav div span{display:block;font-size:20px}
+nav .on{color:#075e9e;font-weight:bold}.screen{display:none}.screen.on{display:block}
+.row{display:flex;gap:9px}.row>*{flex:1}.stat{text-align:center;margin:0}.stat b{font-size:25px;display:block}
+.preview{background:#dcf8c6;border-radius:14px;padding:14px;margin:8px 0;color:#222;white-space:pre-wrap}
+.item{padding:11px 0;border-bottom:1px solid #edf2f6}
+label{display:block;background:#f1f5f9;border-radius:12px;padding:13px;margin:7px 0}
+</style></head><body>
+<header><img src="logo.png"><div><h1>ADV SIM MSG</h1><p>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div>
+<button style="width:auto;margin-left:auto;background:#ffffff33;padding:10px 13px" onclick="document.body.classList.toggle('dark')">🌙</button></header>
+<div id="licBox" style="display:none;position:fixed;inset:0;background:#eef4f8;z-index:99;padding:20px;overflow:auto">
+<div class="card" style="margin:30px 0;text-align:center"><img src="logo.png" style="width:90px;border-radius:20px">
+<h2>🔑 Licence Activation</h2><p id="licMsg" class="muted">Check ho raha hai...</p>
+<p class="muted">Apna Device Code company ko bhejo:</p>
+<div id="devCode" style="font-size:34px;font-weight:bold;color:#075e9e;letter-spacing:2px"></div>
+<button class="blue" onclick="copyCode()">📋 Code Copy Karo</button>
+<button onclick="location.href='https://wa.me/919131743901?text='+encodeURIComponent('Mera Device Code: '+Android.deviceCode2()+' Licence Activate Karo')">💬 WhatsApp Par Code Bhejo</button>
+<button class="dark" onclick="Android.recheck();licMsg.innerText='Dobara check ho raha hai...'">🔄 Dobara Check Karo</button>
+<p class="muted">ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call Now: 9131743901</p></div></div>
+<script>
+function copyCode(){navigator.clipboard&&navigator.clipboard.writeText(Android.deviceCode2());alert('Code copy ho gaya: '+Android.deviceCode2())}
+function checkLic(){try{var s=Android.licStatus();devCode.innerText=Android.deviceCode2();
+ if(s==1){licBox.style.display='none'}
+ else{licBox.style.display='block';licMsg.innerText=s==-1?'Check ho raha hai, internet chalu rakho...':'Ye mobile activate nahi hai, ya licence band / khatam ho gaya hai.'}}catch(e){}}
+setInterval(checkLic,3000);
+</script>
+
+<div id="s0" class="screen on">
+<div class="card"><h2>📊 Aaj Ka Limit</h2><div class="big" id="limitBig">200 SMS</div>
+<div class="bar"><i id="limitBar"></i></div><div id="limitTxt"></div></div>
+<div style="margin:13px"><div class="row">
+<div class="card stat"><h2>📱 SIM 1</h2><div id="sim1"></div><div class="bar"><i id="bar1"></i></div></div>
+<div class="card stat"><h2>📱 SIM 2</h2><div id="sim2"></div><div class="bar"><i id="bar2"></i></div></div></div></div>
+<div style="margin:13px"><div class="row">
+<div class="card stat"><b id="stOk" style="color:#12994a">0</b>Safal</div>
+<div class="card stat"><b id="stFail" style="color:#c62828">0</b>Fail</div>
+<div class="card stat"><b id="stPend" style="color:#ef7d00">0</b>Pending</div></div></div>
+<div class="card"><h2>⏳ Queue Me Pending</h2><div class="big" style="color:#ef7d00" id="pend">0</div>
+<p class="muted">Limit ke baad bache number kal jayenge.</p></div>
+<div style="margin:13px"><button onclick="go(1)">➕ Naya Campaign</button></div></div>
+
+<div id="s1" class="screen">
+<div class="card"><h2>📣 Campaign</h2><input id="campName" placeholder="Campaign ka naam, jaise Diwali Offer">
+<textarea id="nums" placeholder="Number copy-paste karo" oninput="count()"></textarea>
+<button class="blue" onclick="Android.pickContacts()">👥 Contact List Se Lo</button>
+<button class="darkb" onclick="Android.pickFile()">📄 CSV / TXT File Se Lo</button>
+<button class="orange" onclick="useGroup()">👨‍👩‍👧 Group Ke Number Lo</button>
+<div class="green" id="cnt"></div><div class="muted" id="bad"></div></div>
+<div class="card"><h2>✉️ Message</h2>
+<select id="tplSel" onchange="useTpl()"><option value="">Template Select Karo</option></select>
+<textarea id="msg" placeholder="Namaste {name}, aapke liye khaas offer hai" oninput="count()"></textarea>
+<div class="row"><button class="darkb" onclick="msg.value+='{name}';count()">{name} Lagao</button>
+<button class="darkb" onclick="saveTpl()">Template Save</button></div>
+<div class="muted" id="chars"></div><b>Preview:</b><div class="preview" id="prev"></div></div>
+<div class="card"><h2>📶 SIM Select Karo</h2>
+<label><input type="radio" name="sim" value="2" checked style="width:auto"> Dono SIM (200/din)</label>
+<label><input type="radio" name="sim" value="0" style="width:auto"> Sirf SIM 1 (100/din)</label>
+<label><input type="radio" name="sim" value="1" style="width:auto"> Sirf SIM 2 (100/din)</label>
+<div class="green" id="plan"></div>
+<button onclick="start()">▶️ Start Karo</button>
+<div class="row"><button class="orange" onclick="Android.pauseQueue();alert('Pause ho gaya')">⏸️ Pause</button>
+<button class="blue" onclick="Android.resumeQueue();alert('Fir start ho gaya')">▶️ Resume</button>
+<button class="red" onclick="if(confirm('Queue band kar du?'))Android.stopQueue()">⏹️ Stop</button></div></div></div>
+
+<div id="s2" class="screen">
+<div class="card"><h2>👥 Contact Save Karo</h2>
+<input id="cName" placeholder="Customer ka naam"><input id="cNum" type="tel" placeholder="Mobile number">
+<input id="cGroup" placeholder="Group ka naam, jaise VIP">
+<button onclick="addContact()">+ Contact Save Karo</button>
+<input id="cSearch" placeholder="🔍 Naam ya number khojo" oninput="renderContacts()">
+<div id="contacts"></div></div>
+<div class="card"><h2>🚫 Blacklist / STOP</h2>
+<input id="blNum" type="tel" placeholder="Number jo band karna hai">
+<button class="red" onclick="addBlack()">Blacklist Me Daalo</button><div id="blacks"></div></div></div>
+
+<div id="s3" class="screen">
+<div class="card"><h2>📋 Complete Report</h2><div id="rep"></div></div>
+<div style="margin:13px"><button class="orange" onclick="Android.retryFail();refresh()">Fail Wale Dobara Bhejo</button>
+<button onclick="Android.startQueue();refresh()">Pending Queue Start Karo</button></div></div>
+
+<div id="s4" class="screen">
+<div class="card"><h2>⚙️ Setting</h2>SIM 1 Limit<input id="l1" type="number">
+SIM 2 Limit<input id="l2" type="number">Har SMS ke beech delay (second)<input id="dl" type="number">
+<button onclick="saveSet()">Setting Save Karo</button></div>
+<div class="card"><h2>🔐 App Lock PIN</h2><input id="pin" type="password" placeholder="4 ank ka PIN rakho">
+<button class="blue" onclick="localStorage.pin=pin.value;alert('PIN save ho gaya')">PIN Save Karo</button></div>
+<div class="card"><h2>💾 Backup</h2>
+<button class="darkb" onclick="backup()">Backup Copy Karo</button>
+<p class="muted">Licence: Ek mobile = ek licence<br>ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call: 9131743901</p>
+<button onclick="location.href='https://wa.me/919131743901'">💬 WhatsApp Support</button></div></div>
+
+<nav>
+<div id="n0" class="on" onclick="go(0)"><span>🏠</span>Dashboard</div>
+<div id="n1" onclick="go(1)"><span>📣</span>Campaign</div>
+<div id="n2" onclick="go(2)"><span>👥</span>Contacts</div>
+<div id="n3" onclick="go(3)"><span>📋</span>Report</div>
+<div id="n4" onclick="go(4)"><span>⚙️</span>Setting</div></nav>
+<script>
+let contacts=JSON.parse(localStorage.contacts||'[]'),black=JSON.parse(localStorage.black||'[]'),tpls=JSON.parse(localStorage.tpls||'[]');
+if(localStorage.pin){let p=prompt('App Lock PIN daalo');if(p!==localStorage.pin)document.body.innerHTML='<h2 style="padding:30px">🔐 Galat PIN</h2>'}
+function go(k){for(let i=0;i<5;i++){document.getElementById('s'+i).className='screen'+(i==k?' on':'');
+document.getElementById('n'+i).className=i==k?'on':''}refresh();scrollTo(0,0)}
+function rawNums(){return nums.value.match(/\d{10,}/g)||[]}
+function cleanNums(){let all=rawNums().map(n=>n.slice(-10)).filter(n=>/^[6-9]/.test(n));
+return[...new Set(all)].filter(n=>!black.includes(n))}
+function count(){let all=rawNums(),n=cleanNums(),per=document.querySelector('input[name=sim]:checked').value==2?200:100;
+cnt.innerText='Sahi Number: '+n.length+' | Din lagenge: '+(n.length?Math.ceil(n.length/per):0);
+bad.innerText='Duplicate/Galat/Blacklist hataye: '+(all.length-n.length);
+let m=msg.value,uni=/[^\x00-\x7F]/.test(m),perSms=uni?70:160,parts=m?Math.ceil(m.length/perSms):0;
+chars.innerText=m.length+' akshar | '+parts+' SMS part | '+(uni?'Hindi/Unicode':'English');
+prev.innerText=m.replace('{name}','Ramesh')||'Message yahan dikhega';
+plan.innerText=n.length?('Aaj '+Math.min(n.length,per)+', bache '+(n.length-Math.min(n.length,per))+' kal se'):''}
+document.querySelectorAll('input[name=sim]').forEach(e=>e.onchange=count);
+function addNumbers(s){nums.value=(nums.value?nums.value+',\n':'')+s;count()}
+function start(){let n=cleanNums(),m=msg.value.trim();if(!n.length)return alert('Pehle number daalo');
+if(!m)return alert('Message likho');
+let named=n.map(num=>{let c=contacts.find(x=>x.num==num);return num+'::'+(c?c.name:'')});
+Android.start(n.join(','),m,document.querySelector('input[name=sim]:checked').value);
+alert('Campaign start ho gaya');go(0)}
+function addContact(){let num=cNum.value.replace(/\D/g,'').slice(-10);if(num.length<10)return alert('Sahi number daalo');
+contacts=contacts.filter(c=>c.num!=num);contacts.unshift({name:cName.value||'Customer',num,group:cGroup.value||'General'});
+localStorage.contacts=JSON.stringify(contacts);cName.value=cNum.value='';renderContacts();alert('Contact save ho gaya')}
+function renderContacts(){let q=cSearch.value.toLowerCase();
+contactsEl=document.getElementById('contacts');
+contactsEl.innerHTML=contacts.filter(c=>(c.name+c.num+c.group).toLowerCase().includes(q))
+.map(c=>`<div class="item"><b>${c.name}</b> &nbsp; ${c.num}<br><span class="muted">Group: ${c.group}</span></div>`).join('')||'<p class="muted">Koi contact nahi hai</p>';
+document.getElementById('blacks').innerHTML=black.map(n=>`<div class="item">🚫 ${n}</div>`).join('')}
+function addBlack(){let n=blNum.value.replace(/\D/g,'').slice(-10);if(n.length<10)return alert('Sahi number daalo');
+if(!black.includes(n))black.push(n);localStorage.black=JSON.stringify(black);blNum.value='';renderContacts();count()}
+function useGroup(){let g=prompt('Group ka naam likho');if(!g)return;
+let list=contacts.filter(c=>c.group.toLowerCase()==g.toLowerCase()).map(c=>c.num);
+if(!list.length)return alert('Is group me koi contact nahi hai');addNumbers(list.join(','))}
+function saveTpl(){if(!msg.value.trim())return alert('Pehle message likho');tpls.unshift(msg.value);
+localStorage.tpls=JSON.stringify(tpls);renderTpl();alert('Template save ho gaya')}
+function renderTpl(){tplSel.innerHTML='<option value="">Template Select Karo</option>'+tpls.map((t,i)=>`<option value="${i}">${t.slice(0,35)}</option>`).join('')}
+function useTpl(){if(tplSel.value!==''){msg.value=tpls[+tplSel.value];count()}}
+function saveSet(){Android.saveSettings(+l1.value,+l2.value,+dl.value);alert('Setting save ho gayi');refresh()}
+function backup(){let txt=JSON.stringify({contacts,black,tpls});navigator.clipboard&&navigator.clipboard.writeText(txt);alert('Backup copy ho gaya, kahi paste karke rakh lo')}
+function refresh(){try{let s=JSON.parse(Android.stats());
+limitBig.innerText=s.limit+' SMS ('+s.sims+' SIM)';limitTxt.innerText='Bhej Diye: '+s.sent+'  Bache: '+(s.limit-s.sent);
+limitBar.style.width=(s.limit?s.sent*100/s.limit:0)+'%';
+sim1.innerText=s.s1+' / '+s.l1;bar1.style.width=(s.l1?s.s1*100/s.l1:0)+'%';
+sim2.innerText=s.s2+' / '+s.l2;bar2.style.width=(s.l2?s.s2*100/s.l2:0)+'%';
+pend.innerText=s.pending+' Number';stOk.innerText=s.ok;stFail.innerText=s.fail;stPend.innerText=s.pending;
+rep.innerHTML=Android.report();l1.value=s.l1;l2.value=s.l2;dl.value=s.delay;count()}catch(e){}}
+renderContacts();renderTpl();refresh();setInterval(refresh,4000);
+</script></body></html>
