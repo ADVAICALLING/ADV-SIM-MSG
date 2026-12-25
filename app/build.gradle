@@ -7,10 +7,27 @@ android {
         applicationId 'com.adv.superfastsms'
         minSdk 21
         targetSdk 34
-        versionCode 13
-        versionName '13.0'
+        versionCode 15
+        versionName '15.0'
         buildConfigField "String", "GIST_ID", "\"" + (System.getenv("GIST_ID") ?: "") + "\""
         buildConfigField "String", "ADMIN_TOKEN", "\"" + (System.getenv("ADMIN_TOKEN") ?: "") + "\""
+    }
+    signingConfigs {
+        release {
+            storeFile file('adv.keystore')
+            storePassword 'adv123456'
+            keyAlias 'adv'
+            keyPassword 'adv123456'
+        }
+    }
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release
+            minifyEnabled false
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
     }
     buildFeatures { buildConfig true }
     compileOptions {

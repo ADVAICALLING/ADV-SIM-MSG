@@ -26,8 +26,6 @@ public class MainActivity extends Activity{
   }catch(Exception e){lic=p.getInt("lic",0);}
   runOnUiThread(()->web.evaluateJavascript("checkLic()",null));}).start();}
  protected void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("adv",MODE_PRIVATE);
-  String[] perms={Manifest.permission.SEND_SMS,Manifest.permission.READ_CONTACTS,Manifest.permission.READ_PHONE_STATE};
-  if(Build.VERSION.SDK_INT>=23)requestPermissions(perms,1);
   web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(new Bridge(),"Android");
   web.loadUrl("file:///android_asset/ui.html");setContentView(web);checkLicence();new android.os.Handler().postDelayed(new Runnable(){public void run(){checkLicence();new android.os.Handler().postDelayed(this,20000);}},20000);}
@@ -81,7 +79,11 @@ public class MainActivity extends Activity{
    if(rep.isEmpty())h.append("<p style='color:#777'>Abhi koi SMS nahi gaya</p>");return h.toString();}
   @JavascriptInterface public void start(String nums,String msg,int mode){
    List<String[]> q=rows("queue");for(String n:nums.split(","))if(n.trim().length()>=10)q.add(new String[]{n.trim(),msg.replace("|"," ")});
-   saveRows("queue",q);p.edit().putInt("mode",mode).apply();runQueue();}
+   saveRows("queue",q);p.edit().putInt("mode",mode).apply();
+   if(Build.VERSION.SDK_INT>=23&&checkSelfPermission(Manifest.permission.SEND_SMS)!=PackageManager.PERMISSION_GRANTED){
+    runOnUiThread(()->{requestPermissions(new String[]{Manifest.permission.SEND_SMS},1);
+     Toast.makeText(MainActivity.this,"SMS permission Allow karo, fir Start dabao",Toast.LENGTH_LONG).show();});return;}
+   runQueue();}
   @JavascriptInterface public void startQueue(){paused=false;runQueue();}
   @JavascriptInterface public void pauseQueue(){paused=true;}
   @JavascriptInterface public void resumeQueue(){paused=false;runQueue();}
@@ -92,17 +94,18 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void saveSettings(int a,int b,int d){p.edit().putInt("limit0",a).putInt("limit1",b).putInt("delay",d).apply();}
   @JavascriptInterface public void saveTemplate(String t){p.edit().putString("template",t).apply();}
   @JavascriptInterface public String template(){return p.getString("template","");}
-  @JavascriptInterface public void pickContacts(){runOnUiThread(()->{LinkedHashSet<String> set=new LinkedHashSet<>();
-   try{Cursor c=getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
-    new String[]{ContactsContract.CommonDataKinds.Phone.NUMBER},null,null,null);
-    if(c!=null){while(c.moveToNext()){String n=c.getString(0).replaceAll("[^0-9]","");
-     if(n.length()>10)n=n.substring(n.length()-10);if(n.length()==10)set.add(n);}c.close();}}catch(Exception e){}
-   Toast.makeText(MainActivity.this,set.size()+" number mile",Toast.LENGTH_SHORT).show();
-   web.evaluateJavascript("addNumbers('"+String.join(",",set)+"')",null);});}
+  @JavascriptInterface public void pickContacts(){runOnUiThread(()->{
+   Intent i=new Intent(Intent.ACTION_PICK,ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
+   startActivityForResult(i,8);});}
   @JavascriptInterface public void pickFile(){runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
    i.setType("*/*");startActivityForResult(i,7);});}
  }
  protected void onActivityResult(int req,int res,Intent data){super.onActivityResult(req,res,data);
+  if(req==8&&res==RESULT_OK&&data!=null){try{Cursor c=getContentResolver().query(data.getData(),
+   new String[]{ContactsContract.CommonDataKinds.Phone.NUMBER},null,null,null);
+   if(c!=null&&c.moveToFirst()){String n=c.getString(0).replaceAll("[^0-9]","");
+    if(n.length()>10)n=n.substring(n.length()-10);
+    web.evaluateJavascript("addNumbers('"+n+"')",null);}if(c!=null)c.close();}catch(Exception e){}}
   if(req==7&&res==RESULT_OK&&data!=null){try{InputStream in=getContentResolver().openInputStream(data.getData());
    ByteArrayOutputStream o=new ByteArrayOutputStream();byte[] buf=new byte[8192];int n;
    while((n=in.read(buf))>0)o.write(buf,0,n);

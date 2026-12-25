@@ -20,6 +20,7 @@ label{display:block;background:#f1f5f9;border-radius:12px;padding:13px;margin:7p
 </style></head><body>
 <header><img src="logo.png"><div><h1>ADV SIM MSG</h1><p>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div>
 <button style="width:auto;margin-left:auto;background:#ffffff33;padding:10px 13px" onclick="document.body.classList.toggle('dark')">🌙</button></header>
+<div id="licBanner" onclick="showLic()" style="display:none;margin:12px;padding:14px;border-radius:14px;background:#fff3e0;color:#8a4b00;font-weight:bold;text-align:center;box-shadow:0 4px 12px #0001">🔑 Licence Activate Nahi Hai — SMS bhejne ke liye yahan dabao</div>
 <div id="licBox" style="display:none;position:fixed;inset:0;background:#eef4f8;z-index:99;padding:20px;overflow:auto">
 <div class="card" style="margin:30px 0;text-align:center"><img src="logo.png" style="width:90px;border-radius:20px">
 <h2>🔑 Licence Activation</h2><p id="licMsg" class="muted">Check ho raha hai...</p>
@@ -28,12 +29,16 @@ label{display:block;background:#f1f5f9;border-radius:12px;padding:13px;margin:7p
 <button class="blue" onclick="copyCode()">📋 Code Copy Karo</button>
 <button onclick="location.href='https://wa.me/919131743901?text='+encodeURIComponent('Mera Device Code: '+Android.deviceCode2()+' Licence Activate Karo')">💬 WhatsApp Par Code Bhejo</button>
 <button class="dark" onclick="Android.recheck();licMsg.innerText='Dobara check ho raha hai...'">🔄 Dobara Check Karo</button>
-<p class="muted">ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call Now: 9131743901</p></div></div>
+<button class="darkb" onclick="licBox.style.display='none'">⬅️ Wapas Jao, App Dekho</button><p class="muted">ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call Now: 9131743901</p></div></div>
 <script>
 function copyCode(){navigator.clipboard&&navigator.clipboard.writeText(Android.deviceCode2());alert('Code copy ho gaya: '+Android.deviceCode2())}
 function checkLic(){try{var s=Android.licStatus();devCode.innerText=Android.deviceCode2();
- if(s==1){licBox.style.display='none'}
- else{licBox.style.display='block';licMsg.innerText=s==-1?'Check ho raha hai, internet chalu rakho...':'Ye mobile activate nahi hai, ya licence band / khatam ho gaya hai.'}}catch(e){}}
+ if(s==1){licBox.style.display='none';licBanner.style.display='none'}
+ else{licBanner.style.display='block';
+  licMsg.innerText=s==-1?'Check ho raha hai, internet chalu rakho...':'SMS bhejne ke liye licence activate karna hoga. Ye mobile activate nahi hai, ya licence band / khatam ho gaya hai.'}}catch(e){}}
+function showLic(){checkLic();licBox.style.display='block'}
+function needLic(){try{if(Android.licStatus()==1)return true}catch(e){}
+ showLic();return false}
 setInterval(checkLic,3000);
 </script>
 
@@ -71,7 +76,7 @@ setInterval(checkLic,3000);
 <div class="green" id="plan"></div>
 <button onclick="start()">▶️ Start Karo</button>
 <div class="row"><button class="orange" onclick="Android.pauseQueue();alert('Pause ho gaya')">⏸️ Pause</button>
-<button class="blue" onclick="Android.resumeQueue();alert('Fir start ho gaya')">▶️ Resume</button>
+<button class="blue" onclick="if(needLic()){Android.resumeQueue();alert('Fir start ho gaya')}">▶️ Resume</button>
 <button class="red" onclick="if(confirm('Queue band kar du?'))Android.stopQueue()">⏹️ Stop</button></div></div></div>
 
 <div id="s2" class="screen">
@@ -87,8 +92,8 @@ setInterval(checkLic,3000);
 
 <div id="s3" class="screen">
 <div class="card"><h2>📋 Complete Report</h2><div id="rep"></div></div>
-<div style="margin:13px"><button class="orange" onclick="Android.retryFail();refresh()">Fail Wale Dobara Bhejo</button>
-<button onclick="Android.startQueue();refresh()">Pending Queue Start Karo</button></div></div>
+<div style="margin:13px"><button class="orange" onclick="if(needLic()){Android.retryFail();refresh()}">Fail Wale Dobara Bhejo</button>
+<button onclick="if(needLic()){Android.startQueue();refresh()}">Pending Queue Start Karo</button></div></div>
 
 <div id="s4" class="screen">
 <div class="card"><h2>⚙️ Setting</h2>SIM 1 Limit<input id="l1" type="number">
@@ -124,7 +129,7 @@ prev.innerText=m.replace('{name}','Ramesh')||'Message yahan dikhega';
 plan.innerText=n.length?('Aaj '+Math.min(n.length,per)+', bache '+(n.length-Math.min(n.length,per))+' kal se'):''}
 document.querySelectorAll('input[name=sim]').forEach(e=>e.onchange=count);
 function addNumbers(s){nums.value=(nums.value?nums.value+',\n':'')+s;count()}
-function start(){let n=cleanNums(),m=msg.value.trim();if(!n.length)return alert('Pehle number daalo');
+function start(){if(!needLic())return;let n=cleanNums(),m=msg.value.trim();if(!n.length)return alert('Pehle number daalo');
 if(!m)return alert('Message likho');
 let named=n.map(num=>{let c=contacts.find(x=>x.num==num);return num+'::'+(c?c.name:'')});
 Android.start(n.join(','),m,document.querySelector('input[name=sim]:checked').value);
