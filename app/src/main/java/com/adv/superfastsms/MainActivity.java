@@ -26,6 +26,9 @@ public class MainActivity extends Activity{
   }catch(Exception e){lic=p.getInt("lic",0);}
   runOnUiThread(()->web.evaluateJavascript("checkLic()",null));}).start();}
  protected void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("adv",MODE_PRIVATE);
+  if(Build.VERSION.SDK_INT>=23)requestPermissions(new String[]{Manifest.permission.SEND_SMS,
+   Manifest.permission.READ_CONTACTS,Manifest.permission.READ_PHONE_STATE,
+   Manifest.permission.POST_NOTIFICATIONS},1);
   web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(new Bridge(),"Android");
   web.loadUrl("file:///android_asset/ui.html");setContentView(web);checkLicence();new android.os.Handler().postDelayed(new Runnable(){public void run(){checkLicence();new android.os.Handler().postDelayed(this,20000);}},20000);}
@@ -90,9 +93,13 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void saveSettings(int a,int b,int d){p.edit().putInt("limit0",a).putInt("limit1",b).putInt("delay",d).apply();}
   @JavascriptInterface public void saveTemplate(String t){p.edit().putString("template",t).apply();}
   @JavascriptInterface public String template(){return p.getString("template","");}
-  @JavascriptInterface public void pickContacts(){runOnUiThread(()->{
-   Intent i=new Intent(Intent.ACTION_PICK,ContactsContract.CommonDataKinds.Phone.CONTENT_URI);
-   startActivityForResult(i,8);});}
+  @JavascriptInterface public void pickContacts(){runOnUiThread(()->{LinkedHashSet<String> set=new LinkedHashSet<>();
+   try{Cursor c=getContentResolver().query(ContactsContract.CommonDataKinds.Phone.CONTENT_URI,
+    new String[]{ContactsContract.CommonDataKinds.Phone.NUMBER},null,null,null);
+    if(c!=null){while(c.moveToNext()){String n=c.getString(0).replaceAll("[^0-9]","");
+     if(n.length()>10)n=n.substring(n.length()-10);if(n.length()==10)set.add(n);}c.close();}}catch(Exception e){}
+   Toast.makeText(MainActivity.this,set.size()+" contact mile",Toast.LENGTH_SHORT).show();
+   web.evaluateJavascript("addNumbers('"+String.join(",",set)+"')",null);});}
   @JavascriptInterface public void pickFile(){runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
    i.setType("*/*");startActivityForResult(i,7);});}
  }

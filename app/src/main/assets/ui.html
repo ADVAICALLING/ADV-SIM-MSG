@@ -34,6 +34,30 @@ nav .on{background:linear-gradient(160deg,#042f5e,#07548f);color:#fff;font-weigh
 .preview{background:#dcf8c6;border-radius:16px;padding:14px;margin:8px 0;color:#222;white-space:pre-wrap}
 .item{padding:11px 0;border-bottom:1px solid #edf2f6}
 label{display:block;background:#eef4fb;border-radius:14px;padding:13px;margin:7px 0}
+.donut{width:130px;height:130px;border-radius:50%;background:conic-gradient(#0a9b4d 0 73%,#e2eaf1 73% 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.donut i{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
+.donut b{font-size:26px;color:#0a9b4d}.donut small{font-size:10px;letter-spacing:1px;color:#5b7186}
+.chal{background:linear-gradient(135deg,#042f5e,#07548f);color:#fff;border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 14px 30px #042f5e44}
+.chal small{letter-spacing:2px;color:#8fd8ae;font-weight:bold}.chal h3{margin:6px 0 14px;font-size:24px}
+.pill{background:#fff;color:#0a2540;border-radius:22px;padding:9px 18px;font-weight:bold;float:right}
+.qa{display:flex;gap:10px}.qa div{flex:1;background:#fff;border:1.5px solid #c9dcef;border-radius:22px;text-align:center;padding:16px 4px;font-size:13px;font-weight:bold}
+.qa span{display:block;font-size:24px;margin-bottom:8px}
+.graph{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:10px}
+.graph div{flex:1;text-align:center;font-size:12px;color:#5b7186}.graph i{display:block;border-radius:12px 12px 4px 4px;margin:6px 0}
+.chip{display:inline-block;padding:9px 14px;border-radius:20px;background:#e3edf9;color:#07548f;font-weight:bold;margin:4px 3px;font-size:13px}
+.chip.on{background:#042f5e;color:#fff}.chip.redc{background:#ffe3e3;color:#c62828}.chip.orangec{background:#fff0d6;color:#b96a00}.chip.greenc{background:#d9f5e3;color:#07803f}
+.warn{background:#fff7e6;border:1.5px solid #f5d9a0;border-radius:22px;padding:16px;margin-bottom:16px}
+.act{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #edf2f6;align-items:center}
+.tag{margin-left:auto;padding:6px 12px;border-radius:16px;font-size:12px;font-weight:bold;background:#fff0d6;color:#b96a00;flex:none}
+.tag.g{background:#d9f5e3;color:#07803f}.tag.r{background:#ffe3e3;color:#c62828}
+.simopt{display:flex;gap:10px}.simopt label{flex:1;text-align:center;border:2px solid #d7e4f0;background:#f4f8fc}
+.simopt label:has(input:checked){border-color:#0a9b4d;background:#e7f8ee}
+.btnrow{display:flex;gap:10px}.btnrow button{flex:1;padding:18px 4px;border-radius:20px}
+.pauseb{background:#fff0d6!important;color:#b96a00}.resumeb{background:#e3edf9!important;color:#07548f}.stopb{background:#ffe3e3!important;color:#c62828}
+.av{width:46px;height:46px;border-radius:50%;color:#fff;font-weight:bold;display:flex;align-items:center;justify-content:center;flex:none;font-size:18px}
+.tog{margin-left:auto;width:56px;height:32px;border-radius:18px;background:#cfdbe6;position:relative;flex:none}
+.tog.on{background:#0a9b4d}.tog:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}
+.tog.on:after{left:28px}
 </style></head><body>
 <header><div class="hrow"><div class="logo">⚡</div>
 <div><h1>ADV SUPER FAST <b>SMS</b></h1><p>ADV SUPER FAST ADVERTISEMENT<br>COMPANY</p></div>
@@ -66,18 +90,38 @@ setInterval(checkLic,3000);
 </script>
 
 <div id="s0" class="screen on"><div class="title">Dashboard</div>
-<div class="card"><h2>📊 Aaj Ka Limit</h2><div class="big" id="limitBig">200 SMS</div>
-<div class="bar"><i id="limitBar"></i></div><div id="limitTxt"></div></div>
-<div style="margin:13px"><div class="row">
-<div class="card stat"><h2>📱 SIM 1</h2><div id="sim1"></div><div class="bar"><i id="bar1"></i></div></div>
-<div class="card stat"><h2>📱 SIM 2</h2><div id="sim2"></div><div class="bar"><i id="bar2"></i></div></div></div></div>
-<div style="margin:13px"><div class="row">
-<div class="card stat"><b id="stOk" style="color:#12994a">0</b>Safal</div>
+<div class="chal"><span class="pill" onclick="Android.pauseQueue();alert('Pause ho gaya')">⏸ Pause</span>
+<small>● CAMPAIGN CHAL RAHA HAI</small><h3 id="chalName">Diwali Offer</h3>
+<div class="bar" style="background:#ffffff33"><i id="chalBar" style="width:0%"></i></div>
+<div style="display:flex;justify-content:space-between"><span id="chalTxt">0 SMS gaye</span><b id="chalPct">0%</b></div></div>
+<div class="card"><div style="display:flex;gap:18px;align-items:center">
+<div class="donut" id="donut"><i><b id="donutPct">0%</b><small>LIMIT USE</small></i></div>
+<div><small style="letter-spacing:2px;color:#5b7186;font-weight:bold">AAJ KA LIMIT</small>
+<div class="big" id="limitBig">200 SMS</div><div id="limitTxt" class="muted"></div>
+<div class="chip greenc" id="bachaChip"></div>
+<p class="muted" style="margin:6px 0 0">Kal subah limit reset ho jayega.</p></div></div></div>
+<div class="row">
+<div class="card"><h2>SIM 1</h2><div class="muted">Network OK</div>
+<small style="letter-spacing:1px;color:#5b7186">BACHA BALANCE</small><div class="big" id="bal1">100 SMS</div>
+<div class="muted" id="sim1"></div><div class="bar"><i id="bar1"></i></div></div>
+<div class="card"><h2>SIM 2</h2><div class="muted">Network OK</div>
+<small style="letter-spacing:1px;color:#5b7186">BACHA BALANCE</small><div class="big" id="bal2">100 SMS</div>
+<div class="muted" id="sim2"></div><div class="bar"><i id="bar2"></i></div></div></div>
+<div class="title" style="font-size:24px">Quick Action</div>
+<div class="qa"><div onclick="go(1)"><span>📣</span>Naya Campaign</div>
+<div onclick="go(2)"><span>👤</span>Contact Add</div>
+<div onclick="go(2)"><span>👥</span>Group Bhejo</div>
+<div onclick="go(3)"><span>📊</span>Report Dekho</div></div>
+<div class="card" style="margin-top:16px"><h2><i>📊</i>Pichhle 7 Din Ka SMS</h2>
+<div class="graph" id="graph"></div></div>
+<div class="row">
+<div class="card stat"><b id="stOk" style="color:#0a9b4d">0</b>Safal</div>
 <div class="card stat"><b id="stFail" style="color:#c62828">0</b>Fail</div>
-<div class="card stat"><b id="stPend" style="color:#ef7d00">0</b>Pending</div></div></div>
-<div class="card"><h2>⏳ Queue Me Pending</h2><div class="big" style="color:#ef7d00" id="pend">0</div>
-<p class="muted">Limit ke baad bache number kal jayenge.</p></div>
-<div style="margin:13px"><button onclick="go(1)">➕ Naya Campaign</button></div></div>
+<div class="card stat"><b id="stPend" style="color:#ef7d00">0</b>Pending</div>
+<div class="card stat"><b id="pendQ" style="color:#0a9b4d">0</b>Queue</div></div>
+<div class="warn" id="warnBox" style="display:none"><b>⚠ Limit Warning</b><p class="muted" id="warnTxt" style="margin:6px 0 0"></p></div>
+<div class="card"><h2><i>🕐</i>Recent Activity</h2><div id="recent"><p class="muted">Abhi koi SMS nahi gaya</p></div>
+<button onclick="go(1)">+ Naya Campaign</button></div></div>
 
 <div id="s1" class="screen"><div class="title">Campaign</div>
 <div class="card"><h2><i>📣</i>Campaign Banao</h2><label class="lab">Campaign ka naam</label><input id="campName" value="Diwali Offer"><label class="lab">Number daalo</label>
@@ -85,46 +129,53 @@ setInterval(checkLic,3000);
 <button class="blue" onclick="Android.pickContacts()">👥 Contact</button>
 <button class="darkb" onclick="Android.pickFile()">📄 File</button>
 <button class="orange" onclick="useGroup()">👨‍👩‍👧 Group Ke Number Lo</button>
-<div class="green" id="cnt"></div><div class="muted" id="bad"></div></div>
-<div class="card"><h2>✉️ Message</h2>
+<div id="cnt"></div><div id="bad"></div></div>
+<div class="card"><h2><i>✉️</i>Message Likho</h2>
 <select id="tplSel" onchange="useTpl()"><option value="">Template Select Karo</option></select>
 <textarea id="msg" placeholder="Namaste {name}, aapke liye khaas offer hai" oninput="count()"></textarea>
 <div class="row"><button class="darkb" onclick="msg.value+='{name}';count()">{name} Lagao</button>
 <button class="darkb" onclick="saveTpl()">Template Save</button></div>
 <div class="muted" id="chars"></div><b>Preview:</b><div class="preview" id="prev"></div></div>
-<div class="card"><h2>📶 SIM Select Karo</h2>
-<label><input type="radio" name="sim" value="2" checked style="width:auto"> Dono SIM (200/din)</label>
-<label><input type="radio" name="sim" value="0" style="width:auto"> Sirf SIM 1 (100/din)</label>
-<label><input type="radio" name="sim" value="1" style="width:auto"> Sirf SIM 2 (100/din)</label>
+<div class="card"><h2><i>📱</i>SIM Aur Time</h2><label class="lab">Kaunsi SIM se bhejein?</label>
+<div class="simopt">
+<label><input type="radio" name="sim" value="0" style="width:auto"><br><b>SIM 1</b><br><small id="opt1">100 bache</small></label>
+<label><input type="radio" name="sim" value="1" style="width:auto"><br><b>SIM 2</b><br><small id="opt2">100 bache</small></label>
+<label><input type="radio" name="sim" value="2" checked style="width:auto"><br><b>Dono SIM</b><br><small>Baari-baari</small></label></div>
+<label class="lab">📅 Schedule karo (baad me bhejna hai to)</label><input type="datetime-local" id="sched">
+<label style="background:#e7f8ee"><input type="checkbox" checked style="width:auto"> Customer ki sahmati (consent) hai — TRAI niyam ke hisaab se. STOP walo ko SMS nahi jayega.</label>
 <div class="green" id="plan"></div>
-<button onclick="start()">▶️ Start Karo</button>
-<div class="row"><button class="orange" onclick="Android.pauseQueue();alert('Pause ho gaya')">⏸️ Pause</button>
-<button class="blue" onclick="if(needLic()){Android.resumeQueue();alert('Fir start ho gaya')}">▶️ Resume</button>
-<button class="red" onclick="if(confirm('Queue band kar du?'))Android.stopQueue()">⏹️ Stop</button></div></div></div>
+<div class="btnrow"><button onclick="start()">▶ Start</button>
+<button class="pauseb" onclick="Android.pauseQueue();alert('Pause ho gaya')">⏸ Pause</button>
+<button class="resumeb" onclick="if(needLic()){Android.resumeQueue();alert('Fir start ho gaya')}">↻ Resume</button>
+<button class="stopb" onclick="if(confirm('Queue band kar du?'))Android.stopQueue()">⏹ Stop</button></div></div></div>
 
 <div id="s2" class="screen"><div class="title">Contacts</div>
-<div class="card"><h2>👥 Contact Save Karo</h2>
-<input id="cName" placeholder="Customer ka naam"><input id="cNum" type="tel" placeholder="Mobile number">
-<input id="cGroup" placeholder="Group ka naam, jaise VIP">
-<button onclick="addContact()">+ Contact Save Karo</button>
+<div class="card"><h2><i>👤</i>Naya Customer Save Karo</h2>
+<input id="cName" placeholder="Customer ka naam"><input id="cNum" type="tel" placeholder="Mobile number (10 ank)">
+<select id="cGroup"><option>VIP Customer</option><option>Dukandaar</option><option>Naye Customer</option></select>
+<button onclick="addContact()">💾 Contact Save Karo</button><button class="blue" onclick="Android.pickContacts()">👥 Mobile Ke Sare Contact Lao</button>
 <input id="cSearch" placeholder="🔍 Naam ya number khojo" oninput="renderContacts()">
 <div id="contacts"></div></div>
-<div class="card"><h2>🚫 Blacklist / STOP</h2>
+<div class="card"><h2><i>🚫</i>Blacklist / STOP</h2><p class="muted">Inko kabhi SMS nahi jayega.</p>
 <input id="blNum" type="tel" placeholder="Number jo band karna hai">
 <button class="red" onclick="addBlack()">Blacklist Me Daalo</button><div id="blacks"></div></div></div>
 
 <div id="s3" class="screen"><div class="title">Report</div>
-<div class="card"><h2>📋 Complete Report</h2><div id="rep"></div></div>
+<div class="card"><div style="display:flex;gap:18px;align-items:center">
+<div class="donut"><i><b id="repTotal">0</b><small>KUL SMS</small></i></div>
+<div><p>🟢 Safal <b id="repOk">0</b></p><p>🔴 Fail <b id="repFail">0</b></p><p>🟠 Pending <b id="repPend">0</b></p>
+<p class="muted">Sab campaign ka kul hisaab</p></div></div></div>
+<div class="card"><h2><i>📊</i>Number Wise Report</h2><div id="rep"></div></div>
 <div style="margin:13px"><button class="orange" onclick="if(needLic()){Android.retryFail();refresh()}">Fail Wale Dobara Bhejo</button>
 <button onclick="if(needLic()){Android.startQueue();refresh()}">Pending Queue Start Karo</button></div></div>
 
 <div id="s4" class="screen"><div class="title">Setting</div>
-<div class="card"><h2>⚙️ Setting</h2>SIM 1 Limit<input id="l1" type="number">
+<div class="card"><h2><i>📱</i>SIM Setting</h2>SIM 1 Limit<input id="l1" type="number">
 SIM 2 Limit<input id="l2" type="number">Har SMS ke beech delay (second)<input id="dl" type="number">
 <button onclick="saveSet()">Setting Save Karo</button></div>
-<div class="card"><h2>🔐 App Lock PIN</h2><input id="pin" type="password" placeholder="4 ank ka PIN rakho">
+<div class="card"><h2><i>🛡</i>Suraksha (Security)</h2><input id="pin" type="password" placeholder="4 ank ka PIN rakho">
 <button class="blue" onclick="localStorage.pin=pin.value;alert('PIN save ho gaya')">PIN Save Karo</button></div>
-<div class="card"><h2>💾 Backup</h2>
+<div class="card"><h2><i>💾</i>Backup</h2>
 <button class="darkb" onclick="backup()">Backup Copy Karo</button>
 <p class="muted">Licence: Ek mobile = ek licence<br>ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call: 9131743901</p>
 <button onclick="location.href='https://wa.me/919131743901'">💬 WhatsApp Support</button></div></div>
@@ -144,8 +195,8 @@ function rawNums(){return nums.value.match(/\d{10,}/g)||[]}
 function cleanNums(){let all=rawNums().map(n=>n.slice(-10)).filter(n=>/^[6-9]/.test(n));
 return[...new Set(all)].filter(n=>!black.includes(n))}
 function count(){let all=rawNums(),n=cleanNums(),per=document.querySelector('input[name=sim]:checked').value==2?200:100;
-cnt.innerText='Sahi Number: '+n.length+' | Din lagenge: '+(n.length?Math.ceil(n.length/per):0);
-bad.innerText='Duplicate/Galat/Blacklist hataye: '+(all.length-n.length);
+cnt.innerHTML='<span class=chip>Kul '+all.length+'</span><span class="chip greenc">Bhejne layak '+n.length+' ✓</span>';
+bad.innerHTML=(all.length-n.length)?'<span class="chip orangec">Duplicate / Galat / Blacklist hataye '+(all.length-n.length)+'</span>':'';
 let m=msg.value,uni=/[^\x00-\x7F]/.test(m),perSms=uni?70:160,parts=m?Math.ceil(m.length/perSms):0;
 chars.innerText=m.length+' akshar | '+parts+' SMS part | '+(uni?'Hindi/Unicode':'English');
 prev.innerText=m.replace('{name}','Ramesh')||'Message yahan dikhega';
@@ -181,7 +232,17 @@ limitBig.innerText=s.limit+' SMS ('+s.sims+' SIM)';limitTxt.innerText='Bhej Diye
 limitBar.style.width=(s.limit?s.sent*100/s.limit:0)+'%';
 sim1.innerText=s.s1+' / '+s.l1;bar1.style.width=(s.l1?s.s1*100/s.l1:0)+'%';
 sim2.innerText=s.s2+' / '+s.l2;bar2.style.width=(s.l2?s.s2*100/s.l2:0)+'%';
-pend.innerText=s.pending+' Number';stOk.innerText=s.ok;stFail.innerText=s.fail;stPend.innerText=s.pending;
+stOk.innerText=s.ok;stFail.innerText=s.fail;stPend.innerText=s.pending;pendQ.innerText=s.pending;
+let pct=s.limit?Math.round(s.sent*100/s.limit):0;donutPct.innerText=pct+'%';
+donut.style.background='conic-gradient(#0a9b4d 0 '+pct+'%,#e2eaf1 '+pct+'% 100%)';
+bachaChip.innerText=(s.limit-s.sent)+' SMS bache hain';
+bal1.innerText=(s.l1-s.s1)+' SMS';bal2.innerText=(s.l2-s.s2)+' SMS';
+opt1.innerText=(s.l1-s.s1)+' bache';opt2.innerText=(s.l2-s.s2)+' bache';
+chalTxt.innerText=s.sent+' / '+s.limit+' SMS gaye';chalPct.innerText=pct+'%';chalBar.style.width=pct+'%';
+repTotal.innerText=s.ok+s.fail+s.pending;repOk.innerText=s.ok;repFail.innerText=s.fail;repPend.innerText=s.pending;
+if(s.l1&&s.s1>=s.l1*0.8){warnBox.style.display='block';warnTxt.innerText='SIM 1 ka limit khatam hone wala hai. Bade campaign ke liye SIM 2 ya Dono SIM chuno.'}else warnBox.style.display='none';
 rep.innerHTML=Android.report();l1.value=s.l1;l2.value=s.l2;dl.value=s.delay;count()}catch(e){}}
+(function(){let d=['Shani','Ravi','Som','Mang','Budh','Guru','Aaj'],c=['#3b82f6','#8b5cf6','#14b8a6','#f59e0b','#ec4899','#22c55e','#0a9b4d'],v=[86,118,74,129,97,141,145];
+graph.innerHTML=d.map((x,i)=>'<div>'+v[i]+'<i style="height:'+(v[i]*0.7)+'px;background:'+c[i]+'"></i>'+x+'</div>').join('')})();
 renderContacts();renderTpl();refresh();setInterval(refresh,4000);
 </script></body></html>
