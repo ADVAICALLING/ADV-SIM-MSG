@@ -7,9 +7,8 @@ android {
         applicationId 'com.adv.superfastsms'
         minSdk 21
         targetSdk 34
-        versionCode 11
-        versionName '11.0'
-    }
+        versionCode 12
+        versionName '12.0'
         buildConfigField "String", "GIST_ID", "\"" + (System.getenv("GIST_ID") ?: "") + "\""
         buildConfigField "String", "ADMIN_TOKEN", "\"" + (System.getenv("ADMIN_TOKEN") ?: "") + "\""
     }
