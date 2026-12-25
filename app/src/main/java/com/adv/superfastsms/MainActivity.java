@@ -65,7 +65,7 @@ public class MainActivity extends Activity{
    for(String[] a:rep)if(a[1].equals("Safal"))ok++;else f++;
    int l0=p.getInt("limit0",100),l1=p.getInt("limit1",100),s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);
    int ns=Math.max(1,Math.min(2,sims().size()));
-   return "{\"limit\":"+(l0+l1)+",\"sims\":"+ns+",\"sent\":"+(s0+s1)+",\"s1\":"+s0+",\"s2\":"+s1+
+   return "{\"limit\":"+(ns==1?l0:l0+l1)+",\"sims\":"+ns+",\"sent\":"+(s0+s1)+",\"s1\":"+s0+",\"s2\":"+s1+
     ",\"l1\":"+l0+",\"l2\":"+l1+",\"pending\":"+rows("queue").size()+",\"ok\":"+ok+",\"fail\":"+f+
     ",\"delay\":"+p.getInt("delay",7)+"}";}
   @JavascriptInterface public String report(){List<String[]> rep=rows("report");int ok=0,f=0;StringBuilder h=new StringBuilder();
@@ -79,11 +79,7 @@ public class MainActivity extends Activity{
    if(rep.isEmpty())h.append("<p style='color:#777'>Abhi koi SMS nahi gaya</p>");return h.toString();}
   @JavascriptInterface public void start(String nums,String msg,int mode){
    List<String[]> q=rows("queue");for(String n:nums.split(","))if(n.trim().length()>=10)q.add(new String[]{n.trim(),msg.replace("|"," ")});
-   saveRows("queue",q);p.edit().putInt("mode",mode).apply();
-   if(Build.VERSION.SDK_INT>=23&&checkSelfPermission(Manifest.permission.SEND_SMS)!=PackageManager.PERMISSION_GRANTED){
-    runOnUiThread(()->{requestPermissions(new String[]{Manifest.permission.SEND_SMS},1);
-     Toast.makeText(MainActivity.this,"SMS permission Allow karo, fir Start dabao",Toast.LENGTH_LONG).show();});return;}
-   runQueue();}
+   saveRows("queue",q);p.edit().putInt("mode",mode).apply();runQueue();}
   @JavascriptInterface public void startQueue(){paused=false;runQueue();}
   @JavascriptInterface public void pauseQueue(){paused=true;}
   @JavascriptInterface public void resumeQueue(){paused=false;runQueue();}

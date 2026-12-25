@@ -1,25 +1,48 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}body{margin:0;background:#eef2f7;padding-bottom:84px;color:#1c2b3a}
-body.dark{background:#101820;color:#e8eef3}body.dark .card{background:#1b2836;color:#e8eef3}
-header{background:linear-gradient(120deg,#04263f,#075e9e 60%,#0a86c9);color:#fff;padding:20px;display:flex;gap:13px;align-items:center;border-radius:0 0 24px 24px}
-header img{width:54px;height:54px;border-radius:14px}header h1{margin:0;font-size:21px}header p{margin:3px 0 0;font-size:12px;opacity:.9}
-.card{background:#fff;border-radius:18px;padding:17px;margin:13px;box-shadow:0 5px 16px #04263f14}
-.card h2{margin:0 0 11px;font-size:17px;color:#075e9e}.big{font-size:32px;color:#075e9e;font-weight:bold}
-.bar{height:10px;background:#dde6ec;border-radius:6px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#12994a,#2ee66b)}
-button{width:100%;border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(120deg,#12994a,#1db954);margin:6px 0}
-.blue{background:linear-gradient(120deg,#075e9e,#0a86c9)}.darkb{background:#43586b}.orange{background:linear-gradient(120deg,#ef7d00,#f59e0b)}.red{background:linear-gradient(120deg,#c62828,#e53935)}
-textarea,input,select{width:100%;border:2px solid #e2eaf1;background:#f7fafc;border-radius:12px;padding:13px;font-size:16px;margin:6px 0}
-textarea{height:96px}.muted{color:#72808e}.green{color:#12994a;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -3px 14px #0002;z-index:50}
-nav div{flex:1;text-align:center;padding:9px 0 11px;font-size:11px;color:#888}nav div span{display:block;font-size:20px}
-nav .on{color:#075e9e;font-weight:bold}.screen{display:none}.screen.on{display:block}
-.row{display:flex;gap:9px}.row>*{flex:1}.stat{text-align:center;margin:0}.stat b{font-size:25px;display:block}
-.preview{background:#dcf8c6;border-radius:14px;padding:14px;margin:8px 0;color:#222;white-space:pre-wrap}
+<style>*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#dbe9f7,#eef4fb 40%,#e6eef8);padding:14px 14px 120px;color:#0a2540}
+body.dark{background:#0b1622;color:#e8eef3}body.dark .card{background:#162636;color:#e8eef3}
+header{background:linear-gradient(135deg,#021a38,#042f5e 55%,#07548f);color:#fff;border-radius:30px;padding:22px 20px;box-shadow:0 18px 35px #042f5e44;position:relative;overflow:hidden}
+.hrow{display:flex;gap:14px;align-items:flex-start}.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#0a9b4d,#067a3a);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;position:relative}
+.logo:after{content:'';position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:3px solid #042f5e}
+header h1{margin:2px 0 4px;font-size:21px;letter-spacing:.3px}header h1 b{color:#2ee66b}
+header p{margin:0;font-size:11px;letter-spacing:1.2px;color:#b9cfe2;font-weight:bold;line-height:1.5}
+.moon{margin-left:auto;width:48px;height:48px;border-radius:50%;background:#ffffff22;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.active{position:absolute;right:20px;top:82px;background:#0a9b4d;color:#fff;font-weight:bold;padding:8px 16px;border-radius:22px;font-size:14px}
+.namaste{font-size:27px;font-weight:bold;margin:34px 0 6px}.sub{color:#c4d6e8;font-size:15px}
+.licbar{margin-top:20px;background:#ffffff1c;border:1px solid #ffffff2e;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
+.licbar .crown{font-size:28px}.licbar small{letter-spacing:2px;color:#a9c2da;font-weight:bold}.licbar b{display:block;font-size:17px;margin-top:3px}
+.licbar .exp{margin-left:auto;text-align:right;color:#c4d6e8}.licbar .exp b{color:#fff}
+.title{font-size:34px;font-weight:bold;margin:26px 4px 16px;color:#0a2540}
+.card{background:#fff;border:1.5px solid #c9dcef;border-radius:28px;padding:20px;margin:0 0 16px;box-shadow:0 10px 26px #7aa3c722}
+.card h2{margin:0 0 14px;font-size:20px;color:#0a2540;display:flex;align-items:center;gap:12px}
+.card h2 i{font-style:normal;background:#e3edf9;border-radius:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
+.big{font-size:34px;color:#07548f;font-weight:bold}
+.bar{height:10px;background:#dde6ec;border-radius:6px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0a9b4d,#2ee66b)}
+button{width:100%;border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(120deg,#0a9b4d,#12b76a);margin:7px 0}
+.blue{background:#e3edf9;color:#07548f}.darkb{background:#e3edf9;color:#07548f}.orange{background:linear-gradient(120deg,#ef7d00,#f59e0b)}.red{background:linear-gradient(120deg,#c62828,#e53935)}
+textarea,input,select{width:100%;border:1.5px solid #d7e4f0;background:#eef4fb;border-radius:18px;padding:16px;font-size:16px;margin:6px 0;color:#0a2540}
+textarea{height:96px}.muted{color:#5b7186}.green{color:#0a9b4d;font-weight:bold}
+label.lab{display:block;color:#5b7186;font-size:15px;margin:14px 2px 2px}
+nav{position:fixed;left:12px;right:12px;bottom:14px;background:#fff;border-radius:30px;display:flex;align-items:flex-end;box-shadow:0 14px 34px #042f5e33;z-index:50;padding:10px 6px}
+nav div{flex:1;text-align:center;padding:8px 2px;font-size:12px;color:#43586b;border-radius:22px}
+nav div span{display:block;font-size:21px;margin-bottom:3px}
+nav .on{background:linear-gradient(160deg,#042f5e,#07548f);color:#fff;font-weight:bold}
+.plus{position:fixed;left:50%;transform:translateX(-50%);bottom:74px;width:72px;height:72px;border-radius:50%;background:linear-gradient(145deg,#12b76a,#07803f);color:#fff;font-size:42px;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 26px #0a9b4d66;border:5px solid #eef4fb;z-index:51}
+.screen{display:none}.screen.on{display:block}
+.row{display:flex;gap:10px}.row>*{flex:1}.stat{text-align:center}.stat b{font-size:27px;display:block}
+.preview{background:#dcf8c6;border-radius:16px;padding:14px;margin:8px 0;color:#222;white-space:pre-wrap}
 .item{padding:11px 0;border-bottom:1px solid #edf2f6}
-label{display:block;background:#f1f5f9;border-radius:12px;padding:13px;margin:7px 0}
+label{display:block;background:#eef4fb;border-radius:14px;padding:13px;margin:7px 0}
 </style></head><body>
-<header><img src="logo.png"><div><h1>ADV SIM MSG</h1><p>ADV SUPER FAST ADVERTISEMENT COMPANY</p></div>
-<button style="width:auto;margin-left:auto;background:#ffffff33;padding:10px 13px" onclick="document.body.classList.toggle('dark')">🌙</button></header>
+<header><div class="hrow"><div class="logo">⚡</div>
+<div><h1>ADV SUPER FAST <b>SMS</b></h1><p>ADV SUPER FAST ADVERTISEMENT<br>COMPANY</p></div>
+<div class="moon" onclick="document.body.classList.toggle('dark')">🌙</div></div>
+<div class="active">🛡 Active</div>
+<div class="namaste">Namaste ji 🙏</div><div class="sub">Aaj dukaan ke customer ko offer bhejo.</div>
+<div class="licbar" onclick="showLic()"><div class="crown">👑</div>
+<div><small>PRO LICENCE</small><b id="licDays">Licence dekho</b></div>
+<div class="exp">Expiry<b id="licExp">—</b></div><div style="font-size:22px">›</div></div></header>
 <div id="licBanner" onclick="showLic()" style="display:none;margin:12px;padding:14px;border-radius:14px;background:#fff3e0;color:#8a4b00;font-weight:bold;text-align:center;box-shadow:0 4px 12px #0001">🔑 Licence Activate Nahi Hai — SMS bhejne ke liye yahan dabao</div>
 <div id="licBox" style="display:none;position:fixed;inset:0;background:#eef4f8;z-index:99;padding:20px;overflow:auto">
 <div class="card" style="margin:30px 0;text-align:center"><img src="logo.png" style="width:90px;border-radius:20px">
@@ -42,7 +65,7 @@ function needLic(){try{if(Android.licStatus()==1)return true}catch(e){}
 setInterval(checkLic,3000);
 </script>
 
-<div id="s0" class="screen on">
+<div id="s0" class="screen on"><div class="title">Dashboard</div>
 <div class="card"><h2>📊 Aaj Ka Limit</h2><div class="big" id="limitBig">200 SMS</div>
 <div class="bar"><i id="limitBar"></i></div><div id="limitTxt"></div></div>
 <div style="margin:13px"><div class="row">
@@ -56,11 +79,11 @@ setInterval(checkLic,3000);
 <p class="muted">Limit ke baad bache number kal jayenge.</p></div>
 <div style="margin:13px"><button onclick="go(1)">➕ Naya Campaign</button></div></div>
 
-<div id="s1" class="screen">
-<div class="card"><h2>📣 Campaign</h2><input id="campName" placeholder="Campaign ka naam, jaise Diwali Offer">
+<div id="s1" class="screen"><div class="title">Campaign</div>
+<div class="card"><h2><i>📣</i>Campaign Banao</h2><label class="lab">Campaign ka naam</label><input id="campName" value="Diwali Offer"><label class="lab">Number daalo</label>
 <textarea id="nums" placeholder="Number copy-paste karo" oninput="count()"></textarea>
-<button class="blue" onclick="Android.pickContacts()">👥 Contact List Se Lo</button>
-<button class="darkb" onclick="Android.pickFile()">📄 CSV / TXT File Se Lo</button>
+<button class="blue" onclick="Android.pickContacts()">👥 Contact</button>
+<button class="darkb" onclick="Android.pickFile()">📄 File</button>
 <button class="orange" onclick="useGroup()">👨‍👩‍👧 Group Ke Number Lo</button>
 <div class="green" id="cnt"></div><div class="muted" id="bad"></div></div>
 <div class="card"><h2>✉️ Message</h2>
@@ -79,7 +102,7 @@ setInterval(checkLic,3000);
 <button class="blue" onclick="if(needLic()){Android.resumeQueue();alert('Fir start ho gaya')}">▶️ Resume</button>
 <button class="red" onclick="if(confirm('Queue band kar du?'))Android.stopQueue()">⏹️ Stop</button></div></div></div>
 
-<div id="s2" class="screen">
+<div id="s2" class="screen"><div class="title">Contacts</div>
 <div class="card"><h2>👥 Contact Save Karo</h2>
 <input id="cName" placeholder="Customer ka naam"><input id="cNum" type="tel" placeholder="Mobile number">
 <input id="cGroup" placeholder="Group ka naam, jaise VIP">
@@ -90,12 +113,12 @@ setInterval(checkLic,3000);
 <input id="blNum" type="tel" placeholder="Number jo band karna hai">
 <button class="red" onclick="addBlack()">Blacklist Me Daalo</button><div id="blacks"></div></div></div>
 
-<div id="s3" class="screen">
+<div id="s3" class="screen"><div class="title">Report</div>
 <div class="card"><h2>📋 Complete Report</h2><div id="rep"></div></div>
 <div style="margin:13px"><button class="orange" onclick="if(needLic()){Android.retryFail();refresh()}">Fail Wale Dobara Bhejo</button>
 <button onclick="if(needLic()){Android.startQueue();refresh()}">Pending Queue Start Karo</button></div></div>
 
-<div id="s4" class="screen">
+<div id="s4" class="screen"><div class="title">Setting</div>
 <div class="card"><h2>⚙️ Setting</h2>SIM 1 Limit<input id="l1" type="number">
 SIM 2 Limit<input id="l2" type="number">Har SMS ke beech delay (second)<input id="dl" type="number">
 <button onclick="saveSet()">Setting Save Karo</button></div>
@@ -106,11 +129,11 @@ SIM 2 Limit<input id="l2" type="number">Har SMS ke beech delay (second)<input id
 <p class="muted">Licence: Ek mobile = ek licence<br>ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call: 9131743901</p>
 <button onclick="location.href='https://wa.me/919131743901'">💬 WhatsApp Support</button></div></div>
 
-<nav>
-<div id="n0" class="on" onclick="go(0)"><span>🏠</span>Dashboard</div>
+<div class="plus" onclick="go(1)">+</div><nav>
+<div id="n0" class="on" onclick="go(0)"><span>▦</span>Dashboard</div>
 <div id="n1" onclick="go(1)"><span>📣</span>Campaign</div>
 <div id="n2" onclick="go(2)"><span>👥</span>Contacts</div>
-<div id="n3" onclick="go(3)"><span>📋</span>Report</div>
+<div id="n3" onclick="go(3)"><span>📊</span>Report</div>
 <div id="n4" onclick="go(4)"><span>⚙️</span>Setting</div></nav>
 <script>
 let contacts=JSON.parse(localStorage.contacts||'[]'),black=JSON.parse(localStorage.black||'[]'),tpls=JSON.parse(localStorage.tpls||'[]');
