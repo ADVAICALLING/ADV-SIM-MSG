@@ -1,29 +1,29 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <style>*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:linear-gradient(180deg,#dbe9f7,#eef4fb 40%,#e6eef8);padding:14px 14px 120px;color:#0a2540}
+body{font-size:14px;margin:0;background:linear-gradient(180deg,#dbe9f7,#eef4fb 40%,#e6eef8);padding:14px 14px 120px;color:#0a2540}
 body.dark{background:#0b1622;color:#e8eef3}body.dark .card{background:#162636;color:#e8eef3}
-header{background:linear-gradient(135deg,#021a38,#042f5e 55%,#07548f);color:#fff;border-radius:30px;padding:22px 20px;box-shadow:0 18px 35px #042f5e44;position:relative;overflow:hidden}
-.hrow{display:flex;gap:14px;align-items:flex-start}.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(145deg,#0a9b4d,#067a3a);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;position:relative}
+header{background:linear-gradient(135deg,#021a38,#042f5e 55%,#07548f);color:#fff;border-radius:30px;padding:18px 16px;box-shadow:0 18px 35px #042f5e44;position:relative;overflow:hidden}
+.hrow{display:flex;gap:14px;align-items:flex-start}.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(145deg,#0a9b4d,#067a3a);display:flex;align-items:center;justify-content:center;font-size:36px;flex:none;position:relative}
 .logo:after{content:'';position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:#22c55e;border:3px solid #042f5e}
-header h1{margin:2px 0 4px;font-size:21px;letter-spacing:.3px}header h1 b{color:#2ee66b}
+header h1{margin:2px 0 4px;font-size:18px;letter-spacing:.3px}header h1 b{color:#2ee66b}
 header p{margin:0;font-size:11px;letter-spacing:1.2px;color:#b9cfe2;font-weight:bold;line-height:1.5}
 .moon{margin-left:auto;width:48px;height:48px;border-radius:50%;background:#ffffff22;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
-.active{position:absolute;right:20px;top:82px;background:#0a9b4d;color:#fff;font-weight:bold;padding:8px 16px;border-radius:22px;font-size:14px}
-.namaste{font-size:27px;font-weight:bold;margin:34px 0 6px}.sub{color:#c4d6e8;font-size:15px}
+.active{position:absolute;right:20px;top:74px;background:#0a9b4d;color:#fff;font-weight:bold;padding:8px 16px;border-radius:22px;font-size:14px}
+.namaste{font-size:22px;font-weight:bold;margin:26px 0 5px}.sub{color:#c4d6e8;font-size:15px}
 .licbar{margin-top:20px;background:#ffffff1c;border:1px solid #ffffff2e;border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px}
 .licbar .crown{font-size:28px}.licbar small{letter-spacing:2px;color:#a9c2da;font-weight:bold}.licbar b{display:block;font-size:17px;margin-top:3px}
 .licbar .exp{margin-left:auto;text-align:right;color:#c4d6e8}.licbar .exp b{color:#fff}
-.title{font-size:34px;font-weight:bold;margin:26px 4px 16px;color:#0a2540}
+.title{font-size:25px;font-weight:bold;margin:20px 4px 12px;color:#0a2540}
 .card{background:#fff;border:1.5px solid #c9dcef;border-radius:28px;padding:20px;margin:0 0 16px;box-shadow:0 10px 26px #7aa3c722}
-.card h2{margin:0 0 14px;font-size:20px;color:#0a2540;display:flex;align-items:center;gap:12px}
+.card h2{margin:0 0 12px;font-size:17px;color:#0a2540;display:flex;align-items:center;gap:12px}
 .card h2 i{font-style:normal;background:#e3edf9;border-radius:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:20px;flex:none}
-.big{font-size:34px;color:#07548f;font-weight:bold}
+.big{font-size:27px;color:#07548f;font-weight:bold}
 .bar{height:10px;background:#dde6ec;border-radius:6px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#0a9b4d,#2ee66b)}
-button{width:100%;border:0;border-radius:18px;padding:16px;font-size:16px;font-weight:bold;color:#fff;background:linear-gradient(120deg,#0a9b4d,#12b76a);margin:7px 0}
+button{width:100%;border:0;border-radius:16px;padding:13px;font-size:15px;font-weight:bold;color:#fff;background:linear-gradient(120deg,#0a9b4d,#12b76a);margin:7px 0}
 .blue{background:#e3edf9;color:#07548f}.darkb{background:#e3edf9;color:#07548f}.orange{background:linear-gradient(120deg,#ef7d00,#f59e0b)}.red{background:linear-gradient(120deg,#c62828,#e53935)}
-textarea,input,select{width:100%;border:1.5px solid #d7e4f0;background:#eef4fb;border-radius:18px;padding:16px;font-size:16px;margin:6px 0;color:#0a2540}
+textarea,input,select{width:100%;border:1.5px solid #d7e4f0;background:#eef4fb;border-radius:18px;padding:13px 14px;font-size:15px;margin:5px 0;color:#0a2540}
 textarea{height:96px}.muted{color:#5b7186}.green{color:#0a9b4d;font-weight:bold}
-label.lab{display:block;color:#5b7186;font-size:15px;margin:14px 2px 2px}
+label.lab{display:block;background:none;color:#5b7186;font-size:13px;font-weight:bold;margin:12px 2px 1px;padding:0}
 nav{position:fixed;left:12px;right:12px;bottom:14px;background:#fff;border-radius:30px;display:flex;align-items:flex-end;box-shadow:0 14px 34px #042f5e33;z-index:50;padding:10px 6px}
 nav div{flex:1;text-align:center;padding:8px 2px;font-size:12px;color:#43586b;border-radius:22px}
 nav div span{display:block;font-size:21px;margin-bottom:3px}
@@ -38,7 +38,7 @@ label{display:block;background:#eef4fb;border-radius:14px;padding:13px;margin:7p
 .donut i{width:96px;height:96px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-style:normal}
 .donut b{font-size:26px;color:#0a9b4d}.donut small{font-size:10px;letter-spacing:1px;color:#5b7186}
 .chal{background:linear-gradient(135deg,#042f5e,#07548f);color:#fff;border-radius:26px;padding:20px;margin-bottom:16px;box-shadow:0 14px 30px #042f5e44}
-.chal small{letter-spacing:2px;color:#8fd8ae;font-weight:bold}.chal h3{margin:6px 0 14px;font-size:24px}
+.chal small{letter-spacing:2px;color:#8fd8ae;font-weight:bold}.chal h3{margin:6px 0 12px;font-size:20px}
 .pill{background:#fff;color:#0a2540;border-radius:22px;padding:9px 18px;font-weight:bold;float:right}
 .qa{display:flex;gap:10px}.qa div{flex:1;background:#fff;border:1.5px solid #c9dcef;border-radius:22px;text-align:center;padding:16px 4px;font-size:13px;font-weight:bold}
 .qa span{display:block;font-size:24px;margin-bottom:8px}
@@ -59,7 +59,7 @@ label{display:block;background:#eef4fb;border-radius:14px;padding:13px;margin:7p
 .tog.on{background:#0a9b4d}.tog:after{content:'';position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff}
 .tog.on:after{left:28px}
 </style></head><body>
-<header><div class="hrow"><div class="logo">⚡</div>
+<header><div class="hrow"><img class="logo" src="logo.png" style="object-fit:cover">
 <div><h1>ADV SUPER FAST <b>SMS</b></h1><p>ADV SUPER FAST ADVERTISEMENT<br>COMPANY</p></div>
 <div class="moon" onclick="document.body.classList.toggle('dark')">🌙</div></div>
 <div class="active">🛡 Active</div>
@@ -79,7 +79,7 @@ label{display:block;background:#eef4fb;border-radius:14px;padding:13px;margin:7p
 <button class="darkb" onclick="licBox.style.display='none'">⬅️ Wapas Jao, App Dekho</button><p class="muted">ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call Now: 9131743901</p></div></div>
 <script>
 function copyCode(){navigator.clipboard&&navigator.clipboard.writeText(Android.deviceCode2());alert('Code copy ho gaya: '+Android.deviceCode2())}
-function checkLic(){try{var s=Android.licStatus();devCode.innerText=Android.deviceCode2();
+function checkLic(){try{var s=Android.licStatus();devCode.innerText=Android.deviceCode2();var d2=document.getElementById('devCode2');if(d2)d2.innerText=Android.deviceCode2();
  if(s==1){licBox.style.display='none';licBanner.style.display='none'}
  else{licBanner.style.display='block';
   licMsg.innerText=s==-1?'Check ho raha hai, internet chalu rakho...':'SMS bhejne ke liye licence activate karna hoga. Ye mobile activate nahi hai, ya licence band / khatam ho gaya hai.'}}catch(e){}}
@@ -126,9 +126,9 @@ setInterval(checkLic,3000);
 <div id="s1" class="screen"><div class="title">Campaign</div>
 <div class="card"><h2><i>📣</i>Campaign Banao</h2><label class="lab">Campaign ka naam</label><input id="campName" value="Diwali Offer"><label class="lab">Number daalo</label>
 <textarea id="nums" placeholder="Number copy-paste karo" oninput="count()"></textarea>
-<button class="blue" onclick="Android.pickContacts()">👥 Contact</button>
-<button class="darkb" onclick="Android.pickFile()">📄 File</button>
-<button class="orange" onclick="useGroup()">👨‍👩‍👧 Group Ke Number Lo</button>
+<div class="row"><button class="blue" onclick="Android.pickContacts()">👥 Contact</button>
+<button class="darkb" onclick="useGroup()">👨‍👩‍👧 Group</button>
+<button class="darkb" onclick="Android.pickFile()">📄 File</button></div>
 <div id="cnt"></div><div id="bad"></div></div>
 <div class="card"><h2><i>✉️</i>Message Likho</h2>
 <select id="tplSel" onchange="useTpl()"><option value="">Template Select Karo</option></select>
@@ -178,7 +178,8 @@ SIM 2 Limit<input id="l2" type="number">Har SMS ke beech delay (second)<input id
 <div class="card"><h2><i>💾</i>Backup</h2>
 <button class="darkb" onclick="backup()">Backup Copy Karo</button>
 <p class="muted">Licence: Ek mobile = ek licence<br>ADV SUPER FAST ADVERTISEMENT COMPANY<br>Call: 9131743901</p>
-<button onclick="location.href='https://wa.me/919131743901'">💬 WhatsApp Support</button></div></div>
+<button onclick="location.href='https://wa.me/919131743901?text='+encodeURIComponent('Namaste, ADV SIM MSG app ke liye madad chahiye. Mera Device ID: '+Android.deviceCode2()+' Licence Activate Karo')">💬 WhatsApp Support</button>
+<p class="muted">Tumhara Device ID: <b id="devCode2"></b></p></div></div>
 
 <div class="plus" onclick="go(1)">+</div><nav>
 <div id="n0" class="on" onclick="go(0)"><span>▦</span>Dashboard</div>
