@@ -97,6 +97,13 @@ public class MainActivity extends Activity {
                     String nid = nt.optString("id"), txt = nt.optString("text");
                     if (!txt.isEmpty() && !nid.equals(p.getString("lastNotice", ""))) {
                         p.edit().putString("lastNotice", nid).apply(); showNotice(txt);
+                        final String noticeText = txt, noticeId = nid;
+                        runOnUiThread(() -> {
+                            if (web != null) web.evaluateJavascript(
+                                "if(window.showAdminNotice)window.showAdminNotice(" +
+                                org.json.JSONObject.quote(noticeText) + "," +
+                                org.json.JSONObject.quote(noticeId) + ")", null);
+                        });
                     }
                 }
             } catch (Exception e) {
@@ -113,6 +120,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         p = getSharedPreferences("adv", MODE_PRIVATE);
         web = new WebView(this);
+        web.setWebChromeClient(new WebChromeClient());
         WebSettings ws = web.getSettings(); ws.setJavaScriptEnabled(true); ws.setDomStorageEnabled(true);
         ws.setAllowFileAccess(true); ws.setAllowContentAccess(false);
         ws.setAllowFileAccessFromFileURLs(false); ws.setAllowUniversalAccessFromFileURLs(false);
@@ -220,6 +228,7 @@ public class MainActivity extends Activity {
     private void runQueue() {
         synchronized (queueLock) { if (running) { paused = false; return; } running = true; }
         new Thread(() -> {
+            int completedOk = 0, completedFail = 0, processed = 0;
             try {
                 resetDay();
                 while (true) {
@@ -237,6 +246,8 @@ public class MainActivity extends Activity {
                     }
                     if (sim < 0) break;
                     String[] job = q.get(0); boolean ok = sendOne(job[0], job[1], sim);
+                    processed++;
+                    if (ok) completedOk++; else completedFail++;
                     // Daily quota counts attempted sends, not only successful deliveries.
                     p.edit().putInt("sent" + sim, p.getInt("sent" + sim, 0) + 1).apply();
                     List<String[]> rep = rows("report");
@@ -252,7 +263,16 @@ public class MainActivity extends Activity {
                     saveRows("queue", latest);
                     try { Thread.sleep(Math.max(3, p.getInt("delay", 7)) * 1000L); } catch (InterruptedException ignored) { }
                 }
-            } finally { synchronized (queueLock) { running = false; } }
+            } finally {
+                synchronized (queueLock) { running = false; }
+                if (processed > 0 && !paused && rows("queue").isEmpty()) {
+                    final int okCount = completedOk, failCount = completedFail;
+                    runOnUiThread(() -> {
+                        if (web != null) web.evaluateJavascript(
+                            "if(window.onCampaignCompleted)window.onCampaignCompleted(" + okCount + "," + failCount + ")", null);
+                    });
+                }
+            }
         }).start();
     }
 

@@ -1,0 +1,7 @@
+ADV SIM MSG CUSTOMER PROFESSIONAL – UI FEEDBACK UPDATE
+- Enabled WebView JavaScript alert/confirm dialogs. Save Settings and Save PIN now show visible success/error feedback.
+- PIN validation requires exactly 4 digits; remove PIN asks for confirmation.
+- When all queued SMS attempts finish, the app shows a completion message and opens Report automatically.
+- If any SMS failed, completion message shows success/failure counts and opens Report.
+- Admin company notices appear as an in-app banner and Android notification when the customer app checks the shared Gist.
+IMPORTANT: Company notice delivery uses periodic polling (about every 20 seconds while app is active/periodic check runs), not instant Firebase push. Notification permission must be allowed on Android 13+.
