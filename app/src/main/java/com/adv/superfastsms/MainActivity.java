@@ -11,6 +11,16 @@ public class MainActivity extends Activity{
   c.setConnectTimeout(10000);c.setReadTimeout(10000);c.setRequestProperty("Cache-Control","no-cache");
   BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream()));StringBuilder s=new StringBuilder();String l;
   while((l=r.readLine())!=null)s.append(l).append("\n");return s.toString();}
+ void showNotice(String txt){try{
+   android.app.NotificationManager nm=(android.app.NotificationManager)getSystemService(NOTIFICATION_SERVICE);
+   if(Build.VERSION.SDK_INT>=26)nm.createNotificationChannel(new android.app.NotificationChannel(
+    "adv","ADV SIM MSG",android.app.NotificationManager.IMPORTANCE_HIGH));
+   android.app.Notification.Builder b=Build.VERSION.SDK_INT>=26?
+    new android.app.Notification.Builder(this,"adv"):new android.app.Notification.Builder(this);
+   b.setSmallIcon(android.R.drawable.ic_dialog_email).setContentTitle("ADV SIM MSG")
+    .setContentText(txt).setStyle(new android.app.Notification.BigTextStyle().bigText(txt))
+    .setDefaults(android.app.Notification.DEFAULT_ALL).setAutoCancel(true);
+   nm.notify(7,b.build());}catch(Exception e){}}
  void checkLicence(){new Thread(()->{try{
    String api=fetchUrl("https://api.github.com/gists/"+Config.GIST_ID+"?t="+System.currentTimeMillis());
    org.json.JSONObject root=new org.json.JSONObject(api);
@@ -24,6 +34,11 @@ public class MainActivity extends Activity{
      found=(c.optString("status").equalsIgnoreCase("ACTIVE")&&!expired)?1:0;
      p.edit().putString("licName",c.optString("name")).putString("licExpiry",exp).apply();}}
    lic=found;p.edit().putInt("lic",found).apply();
+   try{org.json.JSONObject nt=new org.json.JSONObject(content).optJSONObject("notice");
+    if(nt!=null){String nid=nt.optString("id"),txt=nt.optString("text");
+     if(!txt.isEmpty()&&!nid.equals(p.getString("lastNotice",""))){
+      p.edit().putString("lastNotice",nid).putString("noticeText",txt).apply();
+      showNotice(txt);}}}catch(Exception ex){}
   }catch(Exception e){lic=p.getInt("lic",0);}
   runOnUiThread(()->web.evaluateJavascript("checkLic()",null));}).start();}
  protected void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("adv",MODE_PRIVATE);
@@ -32,7 +47,7 @@ public class MainActivity extends Activity{
    Manifest.permission.POST_NOTIFICATIONS},1);
   web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(new Bridge(),"Android");
-  web.loadUrl("file:///android_asset/ui.html");setContentView(web);checkLicence();new android.os.Handler().postDelayed(new Runnable(){public void run(){checkLicence();new android.os.Handler().postDelayed(this,20000);}},20000);}
+  web.loadUrl("file:///android_asset/ui.html");setContentView(web);checkLicence();new android.os.Handler().postDelayed(()->{if(lic==1&&!rows("queue").isEmpty())runQueue();},4000);new android.os.Handler().postDelayed(new Runnable(){public void run(){checkLicence();new android.os.Handler().postDelayed(()->{if(lic==1&&!rows("queue").isEmpty())runQueue();},4000);new android.os.Handler().postDelayed(this,20000);}},20000);}
  String today(){return new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date());}
  void resetDay(){if(!today().equals(p.getString("date","")))p.edit().putString("date",today()).putInt("sent0",0).putInt("sent1",0).apply();}
  List<String[]> rows(String key){List<String[]> r=new ArrayList<>();String s=p.getString(key,"");
@@ -117,6 +132,8 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void pickFile(){runOnUiThread(()->{Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);
    i.setType("*/*");startActivityForResult(i,7);});}
  }
+ public void onBackPressed(){web.evaluateJavascript("handleBack()",v->{
+   if(v==null||v.contains("false"))finish();});}
  protected void onActivityResult(int req,int res,Intent data){super.onActivityResult(req,res,data);
   if(req==8&&res==RESULT_OK&&data!=null){try{Cursor c=getContentResolver().query(data.getData(),
    new String[]{ContactsContract.CommonDataKinds.Phone.NUMBER},null,null,null);
