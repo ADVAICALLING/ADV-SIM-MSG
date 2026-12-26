@@ -184,12 +184,12 @@ public class MainActivity extends Activity {
             p.edit().putString("lastError", "SMS permission not granted").apply(); return false;
         }
         String action = getPackageName() + ".SMS_SENT." + UUID.randomUUID();
-        List<String> parts;
+        ArrayList<String> parts;
         try {
             SmsManager sms = Build.VERSION.SDK_INT >= 31 ? getSystemService(SmsManager.class).createForSubscriptionId(info.getSubscriptionId())
                     : SmsManager.getSmsManagerForSubscriptionId(info.getSubscriptionId());
             parts = sms.divideMessage(msg);
-            if (parts == null || parts.isEmpty()) parts = Collections.singletonList(msg);
+            if (parts == null || parts.isEmpty()) parts = new ArrayList<>(Collections.singletonList(msg));
             CountDownLatch latch = new CountDownLatch(parts.size()); AtomicBoolean failed = new AtomicBoolean(false);
             BroadcastReceiver receiver = new BroadcastReceiver() {
                 @Override public void onReceive(Context context, Intent intent) {
