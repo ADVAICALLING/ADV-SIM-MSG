@@ -51,9 +51,9 @@ public class MainActivity extends Activity{
  String today(){return new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date());}
  void resetDay(){if(!today().equals(p.getString("date","")))p.edit().putString("date",today()).putInt("sent0",0).putInt("sent1",0).apply();}
  List<String[]> rows(String key){List<String[]> r=new ArrayList<>();String s=p.getString(key,"");
-  if(!s.isEmpty())for(String line:s.split("\n")){String[] a=line.split("\\|",3);if(a.length>=2)r.add(a);}return r;}
+  if(!s.isEmpty())for(String line:s.split("\n")){String[] a=line.split("\\|",-1);if(a.length>=2)r.add(a);}return r;}
  void saveRows(String key,List<String[]> r){StringBuilder s=new StringBuilder();
-  for(String[] a:r)s.append(a[0]).append("|").append(a[1]).append("|").append(a.length>2?a[2]:"").append("\n");
+  for(String[] a:r){for(int i=0;i<a.length;i++){if(i>0)s.append("|");s.append(a[i]);}s.append("\n");}
   p.edit().putString(key,s.toString()).apply();}
  List<SubscriptionInfo> sims(){try{SubscriptionManager m=(SubscriptionManager)getSystemService(TELEPHONY_SUBSCRIPTION_SERVICE);
   List<SubscriptionInfo> l=m.getActiveSubscriptionInfoList();return l==null?new ArrayList<>():l;}catch(Exception e){return new ArrayList<>();}}
@@ -62,10 +62,10 @@ public class MainActivity extends Activity{
     if(Build.VERSION.SDK_INT>=31)sms=getSystemService(SmsManager.class).createForSubscriptionId(id);
     else sms=SmsManager.getSmsManagerForSubscriptionId(id);}
    else sms=SmsManager.getDefault();
-   sms.sendMultipartTextMessage(phone,null,sms.divideMessage(msg),null,null);return true;}catch(Exception e){return false;}}
+   sms.sendMultipartTextMessage(phone,null,sms.divideMessage(msg),null,null);return true;}catch(Exception e){p.edit().putString("lastError",String.valueOf(e)).apply();return false;}}
  void runQueue(){if(running)return;running=true;new Thread(()->{resetDay();
   while(true){while(paused){try{Thread.sleep(1000);}catch(Exception ex){}}List<String[]> q=rows("queue");if(q.isEmpty())break;
-   int l0=p.getInt("limit0",100),l1=p.getInt("limit1",100);
+   int l0=Math.max(1,p.getInt("limit0",100)),l1=Math.max(1,p.getInt("limit1",100));
    int s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);int mode=p.getInt("mode",2);
    int sim=-1;if(mode==0&&s0<l0)sim=0;else if(mode==1&&s1<l1)sim=1;
    else if(mode==2){if(s0<l0&&(s1>=l1||s0<=s1))sim=0;else if(s1<l1)sim=1;}
@@ -99,7 +99,7 @@ public class MainActivity extends Activity{
    return b.append("]").toString();}
   @JavascriptInterface public String stats(){resetDay();List<String[]> rep=rows("report");int ok=0,f=0;
    for(String[] a:rep)if(a[1].equals("Safal"))ok++;else f++;
-   int l0=p.getInt("limit0",100),l1=p.getInt("limit1",100),s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);
+   int l0=Math.max(1,p.getInt("limit0",100)),l1=Math.max(1,p.getInt("limit1",100)),s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);
    int ns=Math.max(1,Math.min(2,sims().size()));
    int[] wk=new int[7];String[] wl=new String[7];String[] dn={"Ravi","Som","Mang","Budh","Guru","Shukra","Shani"};
    Calendar cal=Calendar.getInstance();
@@ -122,7 +122,10 @@ public class MainActivity extends Activity{
      .append(" <span style='float:right;color:").append(a[1].equals("Safal")?"#159947":"#d33")
      .append("'><b>").append(a[1]).append("</b></span></div>");}
    if(rep.isEmpty())h.append("<p style='color:#777'>Abhi koi SMS nahi gaya</p>");return h.toString();}
-  @JavascriptInterface public void start(String nums,String msg,int mode){
+  @JavascriptInterface public void start(String nums,String msg,int mode){paused=false;
+   if(checkSelfPermission(Manifest.permission.SEND_SMS)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
+    runOnUiThread(()->{Toast.makeText(this,"SMS permission Allow karo, fir Start dabao",Toast.LENGTH_LONG).show();
+     requestPermissions(new String[]{Manifest.permission.SEND_SMS},2);});return;}
    List<String[]> q=rows("queue");for(String n:nums.split(","))if(n.trim().length()>=10)q.add(new String[]{n.trim(),msg.replace("|"," ")});
    saveRows("queue",q);p.edit().putInt("mode",mode).apply();runQueue();}
   @JavascriptInterface public void startQueue(){paused=false;runQueue();}
@@ -132,7 +135,7 @@ public class MainActivity extends Activity{
   @JavascriptInterface public void retryFail(){List<String[]> rep=rows("report"),q=rows("queue"),keep=new ArrayList<>();
    for(String[] a:rep)if(a[1].equals("Fail"))q.add(new String[]{a[0],a.length>2?a[2]:""});else keep.add(a);
    saveRows("report",keep);saveRows("queue",q);runQueue();}
-  @JavascriptInterface public void saveSettings(int a,int b,int d){p.edit().putInt("limit0",a).putInt("limit1",b).putInt("delay",d).apply();}
+  @JavascriptInterface public void saveSettings(int a,int b,int d){if(a<1)a=100;if(b<1)b=100;if(d<1)d=7;p.edit().putInt("limit0",a).putInt("limit1",b).putInt("delay",d).commit();}
   @JavascriptInterface public void saveTemplate(String t){p.edit().putString("template",t).apply();}
   @JavascriptInterface public String template(){return p.getString("template","");}
   @JavascriptInterface public void pickContacts(){runOnUiThread(()->{LinkedHashSet<String> set=new LinkedHashSet<>();
