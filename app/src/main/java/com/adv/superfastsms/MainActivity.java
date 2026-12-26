@@ -43,7 +43,7 @@ public class MainActivity extends Activity{
   runOnUiThread(()->web.evaluateJavascript("checkLic()",null));}).start();}
  protected void onCreate(Bundle b){super.onCreate(b);p=getSharedPreferences("adv",MODE_PRIVATE);
   if(Build.VERSION.SDK_INT>=23)requestPermissions(new String[]{Manifest.permission.SEND_SMS,
-   Manifest.permission.READ_CONTACTS,Manifest.permission.READ_PHONE_STATE,
+   Manifest.permission.READ_CONTACTS,Manifest.permission.READ_PHONE_STATE,Manifest.permission.READ_PHONE_NUMBERS,
    Manifest.permission.POST_NOTIFICATIONS},1);
   web=new WebView(this);web.getSettings().setJavaScriptEnabled(true);web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(new Bridge(),"Android");
@@ -84,6 +84,19 @@ public class MainActivity extends Activity{
     days=(e.getTime()-System.currentTimeMillis())/86400000L+1;}catch(Exception ex){}
    return "{\"status\":"+lic+",\"name\":\""+p.getString("licName","")+"\",\"expiry\":\""+exp+"\",\"days\":"+days+",\"gist\":"+(Config.GIST_ID.isEmpty()?0:1)+"}";}
   @JavascriptInterface public void recheck(){checkLicence();}
+  @JavascriptInterface public void setMode(int m){p.edit().putInt("mode",m).apply();}
+  @JavascriptInterface public String simList(){StringBuilder b=new StringBuilder("[");
+   List<SubscriptionInfo> l=sims();
+   for(int i=0;i<l.size();i++){SubscriptionInfo s=l.get(i);if(i>0)b.append(",");
+    String nm="",num="",car="";
+    try{nm=String.valueOf(s.getDisplayName());}catch(Exception e){}
+    try{num=s.getNumber()==null?"":s.getNumber();}catch(Exception e){}
+    try{car=String.valueOf(s.getCarrierName());}catch(Exception e){}
+    b.append("{\"slot\":").append(s.getSimSlotIndex()+1)
+     .append(",\"name\":\"").append(nm.replace("\"","")).append("\"")
+     .append(",\"number\":\"").append(num.replace("\"","")).append("\"")
+     .append(",\"carrier\":\"").append(car.replace("\"","")).append("\"}");}
+   return b.append("]").toString();}
   @JavascriptInterface public String stats(){resetDay();List<String[]> rep=rows("report");int ok=0,f=0;
    for(String[] a:rep)if(a[1].equals("Safal"))ok++;else f++;
    int l0=p.getInt("limit0",100),l1=p.getInt("limit1",100),s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);
@@ -99,7 +112,7 @@ public class MainActivity extends Activity{
     wj.append(wk[i]);lj.append("\"").append(wl[i]).append("\"");}
    return "{\"limit\":"+(ns==1?l0:l0+l1)+",\"sims\":"+ns+",\"sent\":"+(s0+s1)+",\"s1\":"+s0+",\"s2\":"+s1+
     ",\"l1\":"+l0+",\"l2\":"+l1+",\"pending\":"+rows("queue").size()+",\"ok\":"+ok+",\"fail\":"+f+
-    ",\"delay\":"+p.getInt("delay",7)+",\"week\":["+wj+"],\"weekLabels\":["+lj+"]}";}
+    ",\"delay\":"+p.getInt("delay",7)+",\"mode\":"+p.getInt("mode",2)+",\"week\":["+wj+"],\"weekLabels\":["+lj+"]}";}
   @JavascriptInterface public String report(){List<String[]> rep=rows("report");int ok=0,f=0;StringBuilder h=new StringBuilder();
    for(String[] a:rep){if(a[1].equals("Safal"))ok++;else f++;}
    h.append("<b style='color:#159947'>Safal: ").append(ok).append("</b> &nbsp; <b style='color:#d33'>Fail: ")
