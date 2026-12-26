@@ -21,7 +21,8 @@ public class MainActivity extends Activity{
     if(c.optString("device").equalsIgnoreCase(deviceCode())){
      String exp=c.optString("expiry","");
      boolean expired=!exp.isEmpty()&&today.compareTo(exp)>0;
-     found=(c.optString("status").equalsIgnoreCase("ACTIVE")&&!expired)?1:0;}}
+     found=(c.optString("status").equalsIgnoreCase("ACTIVE")&&!expired)?1:0;
+     p.edit().putString("licName",c.optString("name")).putString("licExpiry",exp).apply();}}
    lic=found;p.edit().putInt("lic",found).apply();
   }catch(Exception e){lic=p.getInt("lic",0);}
   runOnUiThread(()->web.evaluateJavascript("checkLic()",null));}).start();}
@@ -56,21 +57,34 @@ public class MainActivity extends Activity{
    if(sim<0)break;
    String[] job=q.remove(0);boolean ok=sendOne(job[0],job[1],sim);
    p.edit().putInt("sent"+sim,p.getInt("sent"+sim,0)+1).apply();
-   List<String[]> rep=rows("report");rep.add(0,new String[]{job[0],ok?"Safal":"Fail",job[1]});
+   List<String[]> rep=rows("report");rep.add(0,new String[]{job[0],ok?"Safal":"Fail",job[1],new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(new Date())});
    if(rep.size()>1000)rep=rep.subList(0,1000);saveRows("report",rep);saveRows("queue",q);
    try{Thread.sleep(Math.max(1,p.getInt("delay",7))*1000L);}catch(Exception e){}}
   running=false;}).start();}
  public class Bridge{
   @JavascriptInterface public String deviceCode2(){return deviceCode();}
   @JavascriptInterface public int licStatus(){return lic;}
+  @JavascriptInterface public String licInfo(){String exp=p.getString("licExpiry","");
+   long days=-1;try{java.util.Date e=new SimpleDateFormat("yyyy-MM-dd",Locale.US).parse(exp);
+    days=(e.getTime()-System.currentTimeMillis())/86400000L+1;}catch(Exception ex){}
+   return "{\"status\":"+lic+",\"name\":\""+p.getString("licName","")+"\",\"expiry\":\""+exp+"\",\"days\":"+days+",\"gist\":"+(Config.GIST_ID.isEmpty()?0:1)+"}";}
   @JavascriptInterface public void recheck(){checkLicence();}
   @JavascriptInterface public String stats(){resetDay();List<String[]> rep=rows("report");int ok=0,f=0;
    for(String[] a:rep)if(a[1].equals("Safal"))ok++;else f++;
    int l0=p.getInt("limit0",100),l1=p.getInt("limit1",100),s0=p.getInt("sent0",0),s1=p.getInt("sent1",0);
    int ns=Math.max(1,Math.min(2,sims().size()));
+   int[] wk=new int[7];String[] wl=new String[7];String[] dn={"Ravi","Som","Mang","Budh","Guru","Shukra","Shani"};
+   Calendar cal=Calendar.getInstance();
+   for(int i=6;i>=0;i--){Calendar c=(Calendar)cal.clone();c.add(Calendar.DAY_OF_YEAR,i-6);
+    String ds=new SimpleDateFormat("yyyy-MM-dd",Locale.US).format(c.getTime());
+    wl[i]=i==6?"Aaj":dn[c.get(Calendar.DAY_OF_WEEK)-1];
+    for(String[] a:rep)if(a.length>3&&a[3].equals(ds))wk[i]++;}
+   StringBuilder wj=new StringBuilder(),lj=new StringBuilder();
+   for(int i=0;i<7;i++){if(i>0){wj.append(",");lj.append(",");}
+    wj.append(wk[i]);lj.append("\"").append(wl[i]).append("\"");}
    return "{\"limit\":"+(ns==1?l0:l0+l1)+",\"sims\":"+ns+",\"sent\":"+(s0+s1)+",\"s1\":"+s0+",\"s2\":"+s1+
     ",\"l1\":"+l0+",\"l2\":"+l1+",\"pending\":"+rows("queue").size()+",\"ok\":"+ok+",\"fail\":"+f+
-    ",\"delay\":"+p.getInt("delay",7)+"}";}
+    ",\"delay\":"+p.getInt("delay",7)+",\"week\":["+wj+"],\"weekLabels\":["+lj+"]}";}
   @JavascriptInterface public String report(){List<String[]> rep=rows("report");int ok=0,f=0;StringBuilder h=new StringBuilder();
    for(String[] a:rep){if(a[1].equals("Safal"))ok++;else f++;}
    h.append("<b style='color:#159947'>Safal: ").append(ok).append("</b> &nbsp; <b style='color:#d33'>Fail: ")
