@@ -124,7 +124,7 @@ public class MainActivity extends Activity{
    if(rep.isEmpty())h.append("<p style='color:#777'>Abhi koi SMS nahi gaya</p>");return h.toString();}
   @JavascriptInterface public void start(String nums,String msg,int mode){paused=false;
    if(checkSelfPermission(Manifest.permission.SEND_SMS)!=android.content.pm.PackageManager.PERMISSION_GRANTED){
-    runOnUiThread(()->{Toast.makeText(this,"SMS permission Allow karo, fir Start dabao",Toast.LENGTH_LONG).show();
+    runOnUiThread(()->{Toast.makeText(MainActivity.this,"SMS permission Allow karo, fir Start dabao",Toast.LENGTH_LONG).show();
      requestPermissions(new String[]{Manifest.permission.SEND_SMS},2);});return;}
    List<String[]> q=rows("queue");for(String n:nums.split(","))if(n.trim().length()>=10)q.add(new String[]{n.trim(),msg.replace("|"," ")});
    saveRows("queue",q);p.edit().putInt("mode",mode).apply();runQueue();}
